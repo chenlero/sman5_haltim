@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Kelas extends Model
+{
+    protected $table = 'kelas';
+    protected $guarded = ['id'];
+
+    public function waliKelas()
+    {
+        return $this->belongsTo(Guru::class, 'guru_id');
+    }
+
+    public function tahunAjaran()
+    {
+        return $this->belongsTo(TahunAjaran::class);
+    }
+
+    public function siswas()
+    {
+        return $this->hasMany(Siswa::class);
+    }
+}
